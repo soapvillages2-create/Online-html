@@ -1,12 +1,696 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day Trip — Cijin Island Route</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sea:    #0a4d6e;
+    --sky:    #1a7fa0;
+    --foam:   #e8f4f8;
+    --sand:   #f5e6c8;
+    --coral:  #e05c3a;
+    --gold:   #d4a843;
+    --dark:   #0d1f2d;
+    --mist:   #b8d4e0;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: #e8f0f4;
+    min-height: 100vh;
+    padding: 24px 16px 48px;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, #0a4d6e44 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 100%, #1a7fa022 0%, transparent 50%);
+  }
+
+  .wrap { max-width: 860px; margin: 0 auto; }
+
+  /* ── HEADER ── */
+  .header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 36px 20px 28px;
+    position: relative;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .day-pill {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: #d4a84318;
+    border: 1px solid #d4a84330;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 5vw, 38px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .header h1 span { color: var(--gold); }
+  .header p {
+    font-size: 13px;
+    color: var(--mist);
+    max-width: 500px;
+    line-height: 1.7;
+    margin-top: 4px;
+  }
+
+  /* ── HOTEL START ── */
+  .hotel-start {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff08;
+    border: 1px solid #ffffff12;
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin: 28px 0 4px;
+    font-size: 12px;
+    color: var(--mist);
+  }
+  .hotel-start .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--mist);
+    flex-shrink: 0;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 30px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--sea), var(--sky)40, transparent);
+  }
+
+  .stop {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 0 16px;
+    margin-bottom: 6px;
+    position: relative;
+  }
+
+  /* left: number + connector */
+  .stop-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .stop-num {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
+    border: 2px solid;
+    margin-top: 8px;
+  }
+  .stop-line {
+    width: 1px;
+    flex: 1;
+    min-height: 20px;
+    margin-top: 4px;
+  }
+
+  /* right: card */
+  .stop-card {
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 6px;
+    border: 1px solid #ffffff10;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .stop-card:hover {
+    transform: translateX(4px);
+    box-shadow: -4px 0 20px #0a4d6e40;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 14px 16px 10px;
+  }
+  .card-top-left {}
+  .stop-type {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .stop-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 2px;
+  }
+  .stop-cn { font-size: 11px; opacity: .65; font-style: italic; }
+
+  .time-badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .card-body {
+    padding: 0 16px 14px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: end;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .meta-chip {
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 12px;
+    background: #ffffff0f;
+    border: 1px solid #ffffff18;
+    color: #cde;
+  }
+  .meta-chip.highlight {
+    background: #d4a84318;
+    border-color: #d4a84340;
+    color: var(--gold);
+  }
+  .meta-chip.warn {
+    background: #e05c3a18;
+    border-color: #e05c3a40;
+    color: #f4a080;
+  }
+
+  .note {
+    font-size: 11.5px;
+    line-height: 1.65;
+    color: #9bb8c8;
+    max-width: 520px;
+  }
+
+  .map-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .5px;
+    padding: 7px 14px;
+    border-radius: 20px;
+    text-decoration: none;
+    white-space: nowrap;
+    border: 1px solid;
+    transition: background .15s;
+    align-self: flex-end;
+  }
+
+  /* transition arrow */
+  .transit {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 16px 6px 76px;
+    font-size: 11px;
+    color: var(--mist);
+    opacity: .7;
+  }
+  .transit-arrow { font-size: 14px; }
+  .transit-tag {
+    background: #ffffff0a;
+    border: 1px solid #ffffff12;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 10px;
+  }
+
+  /* colour themes per stop */
+  .s1 .stop-num  { color: #7dd3f0; border-color: #7dd3f060; background: #0a4d6e80; }
+  .s1 .stop-line { background: linear-gradient(to bottom, #7dd3f040, transparent); }
+  .s1 .stop-card { background: linear-gradient(135deg, #0a2d40, #0d3a52); }
+  .s1 .stop-type { color: #7dd3f0; }
+  .s1 .time-badge { background: #7dd3f015; color: #7dd3f0; border: 1px solid #7dd3f030; }
+  .s1 .map-btn   { color: #7dd3f0; border-color: #7dd3f040; }
+  .s1 .map-btn:hover { background: #7dd3f015; }
+
+  .s2 .stop-num  { color: #60c4a8; border-color: #60c4a860; background: #0a3d30; }
+  .s2 .stop-line { background: linear-gradient(to bottom, #60c4a840, transparent); }
+  .s2 .stop-card { background: linear-gradient(135deg, #0a2a22, #0d3830); }
+  .s2 .stop-type { color: #60c4a8; }
+  .s2 .time-badge { background: #60c4a815; color: #60c4a8; border: 1px solid #60c4a830; }
+  .s2 .map-btn   { color: #60c4a8; border-color: #60c4a840; }
+  .s2 .map-btn:hover { background: #60c4a815; }
+
+  .s3 .stop-num  { color: #90b8e0; border-color: #90b8e060; background: #1a2a40; }
+  .s3 .stop-line { background: linear-gradient(to bottom, #90b8e040, transparent); }
+  .s3 .stop-card { background: linear-gradient(135deg, #121e30, #182838); }
+  .s3 .stop-type { color: #90b8e0; }
+  .s3 .time-badge { background: #90b8e015; color: #90b8e0; border: 1px solid #90b8e030; }
+  .s3 .map-btn   { color: #90b8e0; border-color: #90b8e040; }
+  .s3 .map-btn:hover { background: #90b8e015; }
+
+  .s4 .stop-num  { color: #f4c06a; border-color: #f4c06a60; background: #3a2800; }
+  .s4 .stop-line { background: linear-gradient(to bottom, #f4c06a40, transparent); }
+  .s4 .stop-card { background: linear-gradient(135deg, #221800, #2e2000); }
+  .s4 .stop-type { color: #f4c06a; }
+  .s4 .time-badge { background: #f4c06a15; color: #f4c06a; border: 1px solid #f4c06a30; }
+  .s4 .map-btn   { color: #f4c06a; border-color: #f4c06a40; }
+  .s4 .map-btn:hover { background: #f4c06a15; }
+
+  .s5 .stop-num  { color: #a0d4b0; border-color: #a0d4b060; background: #0a2e1a; }
+  .s5 .stop-line { background: linear-gradient(to bottom, #a0d4b040, transparent); }
+  .s5 .stop-card { background: linear-gradient(135deg, #081e10, #0d2818); }
+  .s5 .stop-type { color: #a0d4b0; }
+  .s5 .time-badge { background: #a0d4b015; color: #a0d4b0; border: 1px solid #a0d4b030; }
+  .s5 .map-btn   { color: #a0d4b0; border-color: #a0d4b040; }
+  .s5 .map-btn:hover { background: #a0d4b015; }
+
+  .s6 .stop-num  { color: #e07878; border-color: #e0787860; background: #3a1010; }
+  .s6 .stop-line { background: linear-gradient(to bottom, #e0787840, transparent); }
+  .s6 .stop-card { background: linear-gradient(135deg, #280c0c, #341010); }
+  .s6 .stop-type { color: #e07878; }
+  .s6 .time-badge { background: #e0787815; color: #e07878; border: 1px solid #e0787830; }
+  .s6 .map-btn   { color: #e07878; border-color: #e0787840; }
+  .s6 .map-btn:hover { background: #e0787815; }
+
+  /* ── SUMMARY TABLE ── */
+  .summary {
+    margin-top: 32px;
+    border: 1px solid #ffffff12;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .summary-head {
+    background: #ffffff08;
+    padding: 12px 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: var(--gold);
+    border-bottom: 1px solid #ffffff10;
+    letter-spacing: .5px;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    background: #ffffff06;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--mist);
+    padding: 10px 16px;
+    text-align: left;
+    border-bottom: 1px solid #ffffff10;
+  }
+  tbody tr { border-bottom: 1px solid #ffffff08; transition: background .15s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #ffffff05; }
+  tbody td {
+    padding: 11px 16px;
+    font-size: 12px;
+    color: #cde;
+    vertical-align: middle;
+    line-height: 1.5;
+  }
+  td.num { font-family:'Playfair Display',serif; font-size:15px; font-weight:700; width:40px; }
+  td.place-name { font-weight: 500; color: #fff; }
+  td.place-cn { font-size: 11px; color: var(--mist); font-style: italic; }
+  td .open { font-size: 10px; color: #8ec; }
+  td .closed { font-size: 10px; color: #f4a080; }
+  td a.tbl-link {
+    font-size: 10px;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid #d4a84340;
+    padding-bottom: 1px;
+    white-space: nowrap;
+  }
+  td a.tbl-link:hover { border-color: var(--gold); }
+
+  @media (max-width:580px) {
+    .card-body { grid-template-columns: 1fr; }
+    .map-btn { width: 100%; justify-content: center; }
+    .timeline::before { left: 20px; }
+    .stop { grid-template-columns: 44px 1fr; }
+    .stop-num { width: 32px; height: 32px; font-size: 13px; }
+    .transit { padding-left: 56px; }
+    thead th:nth-child(3), tbody td:nth-child(3) { display: none; }
+  }
+</style>
 </head>
 <body>
-    <h1>Hello, World!</h1>
-    <p>Current Date and Time (UTC): 2026-04-14 07:34:36</p>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="day-pill">Kaohsiung Day Trip</div>
+    <h1>Cijin Island<br><span>Route & Itinerary</span></h1>
+    <p>จากโรงแรม Midtown Bo'ai → คาเฟ่ → เรือเฟอร์รี่ → เกาะจีจิน → ประภาคาร</p>
+  </div>
+
+  <!-- START -->
+  <div class="hotel-start">
+    <div class="dot"></div>
+    <div><strong style="color:#fff">START</strong> &nbsp;Midtown Richardson Bo'ai Hotel &nbsp;→&nbsp; นั่ง Uber / แท็กซี่ ประมาณ 15–20 นาที</div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="timeline">
+
+    <!-- STOP 1 -->
+    <div class="stop s1">
+      <div class="stop-left">
+        <div class="stop-num">1</div>
+        <div class="stop-line"></div>
+      </div>
+      <div class="stop-card">
+        <div class="card-top">
+          <div class="card-top-left">
+            <div class="stop-type">☕ Specialty Café</div>
+            <div class="stop-name">Formula Coffee Roaster</div>
+            <div class="stop-cn">Formula Coffee Roaster — Sanmin District</div>
+          </div>
+          <div class="time-badge">~10:00–11:30</div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="meta-row">
+              <span class="meta-chip highlight">⭐ 4.7 / 5</span>
+              <span class="meta-chip">เปิด จ./พ.–อา. 10:00–18:30</span>
+              <span class="meta-chip warn">ปิดอังคาร</span>
+              <span class="meta-chip">Specialty Roast</span>
+            </div>
+            <div class="note">คาเฟ่กาแฟ specialty ที่ดีที่สุดในย่าน Sanmin กลิ่นหอมดอกไม้ผลไม้จากเมล็ดคั่วเอง บรรยากาศเงียบสบาย เหมาะปลุกสมองก่อนออกเดินทางไปเกาะ</div>
+          </div>
+          <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Formula+Coffee+Roaster+Kaohsiung&query_place_id=ChIJ8eKVepoFbjQRXgmJQZKg0b0" target="_blank">📍 Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="transit">
+      <span class="transit-arrow">↓</span>
+      <span class="transit-tag">🚕 Uber ~20 นาที</span>
+      <span>ไปท่าเรือ Gushan ฝั่ง Kaohsiung</span>
+    </div>
+
+    <!-- STOP 2 -->
+    <div class="stop s2">
+      <div class="stop-left">
+        <div class="stop-num">2</div>
+        <div class="stop-line"></div>
+      </div>
+      <div class="stop-card">
+        <div class="card-top">
+          <div class="card-top-left">
+            <div class="stop-type">⛴️ Ferry Pier</div>
+            <div class="stop-name">Gushan Ferry Pier</div>
+            <div class="stop-cn">鼓山渡船頭 — Gushan District</div>
+          </div>
+          <div class="time-badge">~11:50–12:10</div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="meta-row">
+              <span class="meta-chip highlight">NT$15 / เที่ยว</span>
+              <span class="meta-chip">ใช้ EasyCard / iPass ได้</span>
+              <span class="meta-chip">ออกทุก 5–10 นาที</span>
+              <span class="meta-chip">เรือใช้เวลา ~5 นาที</span>
+            </div>
+            <div class="note">ซื้อตั๋วด้วยบัตร MRT หรือ Easy Card ได้เลย แตะก่อนขึ้นเรือ ไม่ต้องแตะตอนลง ขึ้นไปชั้น 2 วิวดีกว่า ชั้น 1 จอดมอเตอร์ไซค์</div>
+          </div>
+          <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Gushan+Ferry+Pier+Kaohsiung&query_place_id=ChIJg1VQtfUDbjQR5xvpkq1UyfI" target="_blank">📍 Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="transit">
+      <span class="transit-arrow">↓</span>
+      <span class="transit-tag">⛴️ เรือเฟอร์รี่ 5 นาที</span>
+      <span>ข้ามไปเกาะ Cijin (旗津)</span>
+    </div>
+
+    <!-- STOP 3 -->
+    <div class="stop s3">
+      <div class="stop-left">
+        <div class="stop-num">3</div>
+        <div class="stop-line"></div>
+      </div>
+      <div class="stop-card">
+        <div class="card-top">
+          <div class="card-top-left">
+            <div class="stop-type">⛴️ Ferry Terminal — Cijin Side</div>
+            <div class="stop-name">Cijin Ferry Terminal</div>
+            <div class="stop-cn">旗津輪渡站 — Cijin Island</div>
+          </div>
+          <div class="time-badge">~12:15 ถึงเกาะ</div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="meta-row">
+              <span class="meta-chip">เช่าจักรยาน 4 ล้อได้</span>
+              <span class="meta-chip">ร้านอาหารทะเลเยอะ</span>
+              <span class="meta-chip highlight">ท่าเรือสวย ถ่ายรูปดี</span>
+            </div>
+            <div class="note">พอลงเรือจะเห็นอาคารท่าเรือสวยงาม มีร้านเช่าจักรยานไฟฟ้า 4 ล้อหน้าท่า ถ้าเดินไปประภาคารไม่ไหวแนะนำเช่า เดินตรงไปจากท่าเรือสู่ถนนซีฟู้ดริมทะเล</div>
+          </div>
+          <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Cijin+Ferry+Terminal+Kaohsiung&query_place_id=ChIJl2WzNvIDbjQRUhorFK2TQqw" target="_blank">📍 Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="transit">
+      <span class="transit-arrow">↓</span>
+      <span class="transit-tag">🚶 เดิน ~10 นาที หรือ 🚲 จักรยาน</span>
+      <span>ขึ้นเขาไปยังประภาคาร</span>
+    </div>
+
+    <!-- STOP 4 -->
+    <div class="stop s4">
+      <div class="stop-left">
+        <div class="stop-num">4</div>
+        <div class="stop-line"></div>
+      </div>
+      <div class="stop-card">
+        <div class="card-top">
+          <div class="card-top-left">
+            <div class="stop-type">🥐 Bakery Café — Cijin Island</div>
+            <div class="stop-name">Islander Café</div>
+            <div class="stop-cn">島民烘焙 ISLANDER — Tongshan Rd, Lane 28</div>
+          </div>
+          <div class="time-badge">~12:45–13:30</div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="meta-row">
+              <span class="meta-chip highlight">⭐ 4.9 / 5 — 496 รีวิว</span>
+              <span class="meta-chip highlight">มี AC ✅</span>
+              <span class="meta-chip">พ.–อา. 13:00–19:00 (ส.–อา. เปิด 11:00)</span>
+              <span class="meta-chip warn">ปิดอังคาร–พุธ</span>
+              <span class="meta-chip">Croissant / คุกกี้</span>
+            </div>
+            <div class="note">เบเกอรี่คาเฟ่ฝีมือดีที่ซ่อนอยู่บนเกาะ Cijin คะแนน 4.9 สูงมาก มี AC นั่งสบาย เมนูเด็ดคือครัวซองต์และคุกกี้โฮมเมด พนักงานใจดีมาก มีรีวิวว่าเอาคุกกี้ทดลองมาให้ชิมฟรี ใช้ Cash หรือ LINE Pay เท่านั้น (ไม่รับบัตรเครดิต)</div>
+          </div>
+          <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%B3%B6%E6%B0%91%E7%83%98%E7%84%99+ISLANDER+Cijin+Kaohsiung&query_place_id=ChIJ9aV8ZKoDbjQRFpkyae0THVs" target="_blank">📍 Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="transit">
+      <span class="transit-arrow">↓</span>
+      <span class="transit-tag">🚶 เดิน ~5 นาที</span>
+      <span>ขึ้นเขาต่อไปยัง Shoreline Coffee</span>
+    </div>
+
+    <!-- STOP 5 -->
+    <div class="stop s5">
+      <div class="stop-left">
+        <div class="stop-num">5</div>
+        <div class="stop-line"></div>
+      </div>
+      <div class="stop-card">
+        <div class="card-top">
+          <div class="card-top-left">
+            <div class="stop-type">☕ Café — Hilltop View</div>
+            <div class="stop-name">Shoreline Coffee & Roaster</div>
+            <div class="stop-cn">Shoreline Coffee — ติดประภาคาร Cijin</div>
+          </div>
+          <div class="time-badge">~13:30–14:00</div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="meta-row">
+              <span class="meta-chip highlight">⭐ 4.5 / 5</span>
+              <span class="meta-chip warn">นั่งนอกเท่านั้น (ไม่มี AC)</span>
+              <span class="meta-chip">วิวท่าเรือ + ตึก 85</span>
+              <span class="meta-chip">มีเบียร์ / ชา / กาแฟ</span>
+            </div>
+            <div class="note">คาเฟ่กลางแจ้งบนเขาติดกับประภาคาร วิว 180° มองเห็นท่าเรือเกาสง ตึก 85 ชั้น และ Dream Mall แนะนำสั่ง <strong style="color:#f4c06a">ชา Plum Perilla</strong> หรือเบียร์เย็นดีกว่ากาแฟ เพราะนั่งกลางแดด — ดีที่สุดช่วงบ่ายแก่ใกล้ Sunset</div>
+          </div>
+          <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Shoreline+Coffee+Roaster+Cijin+Kaohsiung&query_place_id=ChIJB7P-n0gDbjQRUioye32E7RQ" target="_blank">📍 Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="transit">
+      <span class="transit-arrow">↓</span>
+      <span class="transit-tag">🚶 เดิน 2 นาที</span>
+      <span>จาก Shoreline ถึงประภาคารได้เลย</span>
+    </div>
+
+    <!-- STOP 6 -->
+    <div class="stop s6">
+      <div class="stop-left">
+        <div class="stop-num">6</div>
+        <div class="stop-line"></div>
+      </div>
+      <div class="stop-card">
+        <div class="card-top">
+          <div class="card-top-left">
+            <div class="stop-type">🏛️ Landmark — Historic</div>
+            <div class="stop-name">Kaohsiung Lighthouse</div>
+            <div class="stop-cn">旗津燈塔 — Cijin Island, Kaohsiung</div>
+          </div>
+          <div class="time-badge">~14:00–15:00</div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="meta-row">
+              <span class="meta-chip highlight">⭐ 4.6 / 5 — 4,944 รีวิว</span>
+              <span class="meta-chip highlight">ฟรี! ไม่เสียค่าเข้า</span>
+              <span class="meta-chip">เปิด 10:00–21:00</span>
+              <span class="meta-chip">วิว 360° ท่าเรือ + ตึก 85</span>
+            </div>
+            <div class="note">ประภาคารสีขาวอายุกว่า 100 ปี บนยอดเขา มองเห็นทั้งท่าเรือ Dream Mall ตึก 85 ชั้น และ Kaohsiung Music Center ฟรีทุกวัน! มีป้ายอธิบายประวัติภาษาอังกฤษ ใส่รองเท้าเดินสบาย เพราะขึ้นเขาเล็กน้อย</div>
+          </div>
+          <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Kaohsiung+Lighthouse+Cijin&query_place_id=ChIJifn-9_ADbjQRTR2Q9DmlzEo" target="_blank">📍 Maps</a>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end timeline -->
+
+  <!-- SUMMARY TABLE -->
+  <div class="summary">
+    <div class="summary-head">📋 สรุปตารางเที่ยว</div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>สถานที่</th>
+          <th>ชื่อจีน</th>
+          <th>เวลา</th>
+          <th>เดินทาง</th>
+          <th>Maps</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num" style="color:#7dd3f0">—</td>
+          <td class="place-name">Midtown Bo'ai Hotel</td>
+          <td class="place-cn">โรงแรมที่พัก</td>
+          <td><span class="open">START</span></td>
+          <td>จุดเริ่มต้น</td>
+          <td><a class="tbl-link" href="https://www.google.com/maps/search/?api=1&query=Midtown+Richardson+Boai&query_place_id=ChIJTyGp0vsEbjQRpudNynUnz8U" target="_blank">📍</a></td>
+        </tr>
+        <tr>
+          <td class="num" style="color:#7dd3f0">1</td>
+          <td class="place-name">Formula Coffee Roaster</td>
+          <td class="place-cn">—</td>
+          <td>10:00–11:30<br><span class="open">เปิด ปิดอังคาร</span></td>
+          <td>🚕 ~20 นาที</td>
+          <td><a class="tbl-link" href="https://www.google.com/maps/search/?api=1&query=Formula+Coffee+Roaster+Kaohsiung&query_place_id=ChIJ8eKVepoFbjQRXgmJQZKg0b0" target="_blank">📍</a></td>
+        </tr>
+        <tr>
+          <td class="num" style="color:#60c4a8">2</td>
+          <td class="place-name">Gushan Ferry Pier</td>
+          <td class="place-cn">鼓山渡船頭</td>
+          <td>11:50–12:10<br><span class="open">NT$15 / EasyCard</span></td>
+          <td>🚕 ~20 นาที</td>
+          <td><a class="tbl-link" href="https://www.google.com/maps/search/?api=1&query=Gushan+Ferry+Pier+Kaohsiung&query_place_id=ChIJg1VQtfUDbjQR5xvpkq1UyfI" target="_blank">📍</a></td>
+        </tr>
+        <tr>
+          <td class="num" style="color:#90b8e0">3</td>
+          <td class="place-name">Cijin Ferry Terminal</td>
+          <td class="place-cn">旗津輪渡站</td>
+          <td>~12:15 ถึง<br><span class="open">เรือ 5 นาที</span></td>
+          <td>⛴️ Ferry</td>
+          <td><a class="tbl-link" href="https://www.google.com/maps/search/?api=1&query=Cijin+Ferry+Terminal+Kaohsiung&query_place_id=ChIJl2WzNvIDbjQRUhorFK2TQqw" target="_blank">📍</a></td>
+        </tr>
+        <tr>
+          <td class="num" style="color:#f4c06a">4</td>
+          <td class="place-name">Islander Café</td>
+          <td class="place-cn">島民烘焙 ISLANDER</td>
+          <td>12:45–13:30<br><span class="open">มี AC ✅ | Cash / LINE Pay</span></td>
+          <td>🚶 ~10 นาที</td>
+          <td><a class="tbl-link" href="https://www.google.com/maps/search/?api=1&query=%E5%B3%B6%E6%B0%91%E7%83%98%E7%84%99+ISLANDER+Cijin&query_place_id=ChIJ9aV8ZKoDbjQRFpkyae0THVs" target="_blank">📍</a></td>
+        </tr>
+        <tr>
+          <td class="num" style="color:#a0d4b0">5</td>
+          <td class="place-name">Shoreline Coffee & Roaster</td>
+          <td class="place-cn">ติดประภาคาร Cijin</td>
+          <td>13:30–14:00<br><span class="open">วิว 180° ท่าเรือ</span></td>
+          <td>🚶 ~5 นาที</td>
+          <td><a class="tbl-link" href="https://www.google.com/maps/search/?api=1&query=Shoreline+Coffee+Roaster+Cijin&query_place_id=ChIJB7P-n0gDbjQRUioye32E7RQ" target="_blank">📍</a></td>
+        </tr>
+        <tr>
+          <td class="num" style="color:#e07878">6</td>
+          <td class="place-name">Kaohsiung Lighthouse</td>
+          <td class="place-cn">旗津燈塔</td>
+          <td>14:00–15:00<br><span class="open">ฟรี | เปิด 10:00–21:00</span></td>
+          <td>🚶 2 นาที</td>
+          <td><a class="tbl-link" href="https://www.google.com/maps/search/?api=1&query=Kaohsiung+Lighthouse+Cijin&query_place_id=ChIJifn-9_ADbjQRTR2Q9DmlzEo" target="_blank">📍</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="margin-top:16px; padding:12px 16px; background:#ffffff06; border:1px solid #ffffff10; border-radius:10px; font-size:11px; color:#8aa; line-height:1.8; text-align:center;">
+    💡 แนะนำเตรียม <strong style="color:#f4c06a">Easy Card / iPass</strong> ไว้แตะขึ้นเรือเฟอร์รี่ &nbsp;|&nbsp;
+    ใส่รองเท้าเดินสบาย เพราะมีขึ้นเขาที่ประภาคาร &nbsp;|&nbsp;
+    Islander Café (島民烘焙) มี AC นั่งสบาย | Shoreline Coffee นั่งนอก ร้อนช่วงบ่ายต้นๆ | Islander ปิดอังคาร–พุธ
+  </div>
+
+</div>
 </body>
 </html>
